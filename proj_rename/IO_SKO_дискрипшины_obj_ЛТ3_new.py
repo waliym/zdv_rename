@@ -3,7 +3,7 @@ from pprint import pprint
 import openpyxl
 from openpyxl.styles import PatternFill
 import Name_proj
-from proj_LT3.IO_ZDV_дискрипшины_obj_ТН4_new import tu_discription
+from proj_rename.IO_ZDV_дискрипшины_obj_ТН4_new import tu_discription
 
 io = openpyxl.open(Name_proj.IO)
 mo = openpyxl.open(Name_proj.MO)

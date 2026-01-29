@@ -19,7 +19,7 @@ new_zdv_discription_coll = None
 kip_name_coll = None
 new_kip_discription_coll = None
 ERROR_KIP_coll = None
-
+sksv_int = 0
 for col in range(1, zdv_list.max_column + 1):
     cells = zdv_list.cell(row=2, column=col).value
     if cells == "ZDV_dp":
@@ -51,6 +51,7 @@ for col in range(1, kip.max_column + 1):
 
 for i in range(3, PARA.max_row + 1):
     if PARA.cell(i, sksv).value != None:
+        sksv_int += 1
         continue
     strr = PARA.cell(i, PARA_name_coll).value
     strr = strr.split(";")
@@ -100,7 +101,8 @@ for i in range(3, PARA.max_row + 1):
             else:
                 PARA.cell(i, ERROR_KIP_coll).value = str(item)
                 print(item, "qwe")
-    PARA.cell(i, new_PARA_discription).value = "Логическая пара №" + str(i - 2) + ": " + disk
+
+    PARA.cell(i, new_PARA_discription).value = "Логическая пара №" + str(i - (2+sksv_int)) + ": " + disk
     disk = ""
 
 
